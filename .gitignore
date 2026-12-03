@@ -1,0 +1,21 @@
+# 비밀 키 / 개인정보 — 절대 커밋 금지
+service-account.json
+*.json.key
+face_db_encrypted.pkl
+fall_videos/
+fall_candidates.csv
+
+# 장치별로 새로 만드는 파일
+models/*.engine
+models/*.onnx
+models/*.pt
+
+# 외부 실행 파일 / 녹화 영상
+zrok
+videos/*
+!videos/README.md
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
