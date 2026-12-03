@@ -1,0 +1,24 @@
+# Flutter / 빌드 산출물
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+*.iml
+.idea/
+.DS_Store
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Firebase / 서명 키 — 절대 커밋 금지
+lib/firebase_options.dart
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+android/.gradle/
+android/build/
