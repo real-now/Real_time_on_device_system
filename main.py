@@ -1059,7 +1059,7 @@ def _write_clip(frames, video_path, target_fps=CLIP_FPS):
     return None, 0.0
 
 
-def record_30s_fall_video_and_update(doc_id_str, past_frames, past_enc=None):
+def record_fall_clip_and_update(doc_id_str, past_frames, past_enc=None):
     """낙상 원인 분석 영상을 세 가지로 만든다 (길이는 CLIP_PRE_SEC + CLIP_POST_SEC).
          fall_….bkc       암호화본: 블러 화면 + 얼굴별 암호 패킷 (앱 다시보기 /fall_clip — 실시간 영상과 같은 원리,
                           관리자는 모든 얼굴, 보호자는 담당 입소자 얼굴만 선명)
@@ -2023,8 +2023,8 @@ while True:
         _tick("face_det")
 
         results = person_model.track(
-    	frame, persist=True, classes=[0], imgsz=POSE_IMGSZ,
-    	conf=0.25, iou=0.4, tracker=custom_tracker_path, verbose=False)
+            frame, persist=True, classes=[0], imgsz=POSE_IMGSZ,
+            conf=0.25, iou=0.4, tracker=custom_tracker_path, verbose=False)
 
         current_ids = set()
         _tick("pose_track")
@@ -2074,8 +2074,8 @@ while True:
                         # 같은 초에 두 명이 넘어지면 문서 ID가 겹쳐 두 번째 기록이 실패했음 → track_id 추가
                         doc_id_str = f"event_{int(time.time())}_{track_id}"
                         fall_ts = curr_time
-                        past_15s_frames = [(t, f) for (t, f) in ring_buffer if fall_ts - t <= CLIP_PRE_SEC]
-                        past_15s_enc = [(t, f) for (t, f) in ring_buffer_enc if fall_ts - t <= CLIP_PRE_SEC]
+                        past_clip_frames = [(t, f) for (t, f) in ring_buffer if fall_ts - t <= CLIP_PRE_SEC]
+                        past_clip_enc = [(t, f) for (t, f) in ring_buffer_enc if fall_ts - t <= CLIP_PRE_SEC]
 
                         # 1. 독립 스레드로 즉시 DB 기록 및 선별 알림 발송
                         threading.Thread(
@@ -2086,8 +2086,8 @@ while True:
 
                         # 2. 백그라운드 후속 녹화 및 타임스탬프 기준 리샘플링 영상 저장
                         threading.Thread(
-                            target=record_30s_fall_video_and_update,
-                            args=(doc_id_str, past_15s_frames, past_15s_enc),
+                            target=record_fall_clip_and_update,
+                            args=(doc_id_str, past_clip_frames, past_clip_enc),
                             daemon=True
                         ).start()
                 elif state == STANDING:
