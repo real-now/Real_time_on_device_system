@@ -1,0 +1,13 @@
+# Jetson 에서는 torch / torchvision / onnxruntime-gpu 를 JetPack 버전에 맞는 휠로 먼저 설치하세요.
+ultralytics
+opencv-python
+numpy
+insightface
+onnxruntime
+flask
+flask-cors
+waitress
+pycryptodome
+Pillow
+requests
+google-auth

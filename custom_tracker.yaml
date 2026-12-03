@@ -1,0 +1,11 @@
+tracker_type: bytetrack
+track_high_thresh: 0.25
+track_low_thresh: 0.05
+new_track_thresh: 0.25
+track_buffer: 300
+match_thresh: 0.99
+fuse_score: True
+gmc_algo: none
+proximity_thresh: 0.5
+appearance_thresh: 0.25
+with_reid: False
